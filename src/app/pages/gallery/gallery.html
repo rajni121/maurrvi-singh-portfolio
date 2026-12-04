@@ -1,0 +1,132 @@
+<section class="gallery-page">
+  <!-- GALLERY INTRO -->
+  <section class="gallery-intro">
+    <div class="container-fluid">
+      <div class="row align-items-end g-4">
+        <div class="col-lg-8" appRevealOnScroll>
+          <p class="gallery-label">PORTFOLIO · 2026</p>
+
+          <h1 class="gallery-title">
+            Moments<br>
+            <span>&amp; memories.</span>
+          </h1>
+        </div>
+
+        <div class="col-lg-4" appRevealOnScroll [revealDelay]="120">
+          <p class="gallery-description">
+            A collection of moments, expressions and stories
+            captured along the journey.
+          </p>
+
+          <div class="gallery-count">
+            {{ formatIndex(filteredItems.length - 1) }}
+            <span>FRAMES</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-filters" role="tablist" aria-label="Filter gallery by look">
+        @for (category of categories; track category) {
+          <button
+            type="button"
+            class="filter-pill"
+            [class.active]="activeCategory === category"
+            (click)="setCategory(category)">
+            {{ category }}
+          </button>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY GRID -->
+  <section class="gallery-grid-section">
+    <div class="container-fluid">
+      <div class="row gallery-grid">
+        @for (item of filteredItems; track item.src; let idx = $index) {
+          <div [class]="item.colClass + ' gallery-item'">
+            <button
+              type="button"
+              class="gallery-image"
+              [attr.aria-label]="'Open ' + item.title"
+              (click)="openImage(idx)">
+              <img
+                [src]="item.src"
+                [alt]="item.alt"
+                [class.image-contain]="item.fitMode === 'contain'"
+                [style.object-position]="item.objectPosition || 'center'"
+                loading="lazy">
+
+              <div class="image-overlay">
+                <div>
+                  <span class="image-number">{{ formatIndex(idx) }} · {{ item.category }}</span>
+                  <strong class="image-title">{{ item.title }}</strong>
+                </div>
+                <span class="view-text">
+                  VIEW
+                  <i class="bi bi-arrows-fullscreen" aria-hidden="true"></i>
+                </span>
+              </div>
+            </button>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX -->
+  @if (selectedItem; as current) {
+    <div
+      class="gallery-lightbox"
+      role="dialog"
+      aria-modal="true"
+      [attr.aria-label]="current.title"
+      (click)="closeImage()">
+
+      <button
+        type="button"
+        class="lightbox-close"
+        aria-label="Close image"
+        (click)="closeImage()">
+        <i class="bi bi-x-lg"></i>
+      </button>
+
+      <button
+        type="button"
+        class="lightbox-nav lightbox-nav--prev"
+        aria-label="Previous image"
+        (click)="prevImage($event)">
+        <i class="bi bi-chevron-left"></i>
+      </button>
+
+      <figure class="lightbox-figure" (click)="$event.stopPropagation()">
+        <img
+          [src]="current.src"
+          [alt]="current.alt"
+          class="lightbox-image">
+        <figcaption class="lightbox-caption">
+          <span>{{ formatIndex(selectedIndex!) }} / {{ formatIndex(filteredItems.length - 1) }}</span>
+          <strong>{{ current.title }}</strong>
+          <span>{{ current.category }}</span>
+        </figcaption>
+      </figure>
+
+      <button
+        type="button"
+        class="lightbox-nav lightbox-nav--next"
+        aria-label="Next image"
+        (click)="nextImage($event)">
+        <i class="bi bi-chevron-right"></i>
+      </button>
+    </div>
+  }
+
+  <!-- END SECTION -->
+  <section class="gallery-end" appRevealOnScroll>
+    <p>MORE STORIES</p>
+    <h2>
+      Every picture<br>
+      tells a <span>story.</span>
+    </h2>
+  </section>
+</section>

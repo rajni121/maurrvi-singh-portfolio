@@ -1,0 +1,169 @@
+<section class="latest-page">
+  <!-- HERO -->
+  <section class="latest-hero">
+    <div class="container-fluid">
+      <div appRevealOnScroll>
+        <p class="latest-label">RECENT · STORIES · MOMENTS</p>
+        <h1 class="latest-title">Latest</h1>
+      </div>
+
+      <div class="latest-intro-row" appRevealOnScroll [revealDelay]="120">
+        <div></div>
+        <p class="latest-intro">
+          A collection of recent moments, creative
+          journeys and stories from the world of
+          Maurrvi Singh.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED STORY -->
+  <section class="featured-section">
+    <div class="container-fluid">
+      <div class="section-heading" appRevealOnScroll>
+        <span>01</span>
+        <p>FEATURED</p>
+      </div>
+
+      <div class="featured-grid">
+        <div class="featured-image" appRevealOnScroll>
+          <img
+            src="assets/images/blue.jpg"
+            alt="Maurrvi Singh"
+            class="image-blue-tshirt">
+        </div>
+
+        <div class="featured-content" appRevealOnScroll [revealDelay]="120">
+          <p class="story-date">AUGUST 2026</p>
+
+          <h2>
+            A New
+            <span>Chapter</span>
+          </h2>
+
+          <p class="story-description">
+            Every new chapter brings a new perspective.
+            Maurrvi continues to explore the world of
+            cinema, creativity and new opportunities,
+            while staying connected to the experiences
+            that shaped her journey.
+          </p>
+
+          <a href="#journal" class="story-link">
+            EXPLORE STORY
+            <i class="bi bi-arrow-up-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOURNAL -->
+  <section class="journal-section" id="journal">
+    <div class="container-fluid">
+      <div class="section-heading" appRevealOnScroll>
+        <span>02</span>
+        <p>JOURNAL</p>
+      </div>
+
+      <article class="journal-item" appRevealOnScroll>
+        <div class="journal-number">02</div>
+        <div class="journal-date">06.2026</div>
+        <div class="journal-content">
+          <p class="journal-category">BEHIND THE SCENES</p>
+          <h3>
+            Moments beyond
+            <span>the camera.</span>
+          </h3>
+          <p>
+            A glimpse into the quieter moments,
+            preparation and creativity behind every
+            performance.
+          </p>
+        </div>
+        <a
+          routerLink="/behind-the-lens"
+          class="journal-arrow"
+          aria-label="View Behind the Scenes">
+          <i class="bi bi-arrow-up-right"></i>
+        </a>
+      </article>
+
+      <article class="journal-item" appRevealOnScroll [revealDelay]="90">
+        <div class="journal-number">03</div>
+        <div class="journal-date">04.2026</div>
+        <div class="journal-content">
+          <p class="journal-category">CINEMA</p>
+          <h3>
+            Stories that
+            <span>stay with us.</span>
+          </h3>
+          <p>
+            Cinema has always been about connecting
+            with people, emotions and stories that
+            remain long after the screen fades.
+          </p>
+        </div>
+        <a
+          routerLink="/about"
+          class="journal-arrow"
+          aria-label="View Cinema Story">
+          <i class="bi bi-arrow-up-right"></i>
+        </a>
+      </article>
+    </div>
+  </section>
+
+  <!-- PRESS -->
+  <section class="press-section">
+    <div class="container-fluid">
+      <div class="section-heading" appRevealOnScroll>
+        <span>03</span>
+        <p>IN THE PRESS</p>
+      </div>
+
+      <div class="press-grid">
+        <div class="press-image" appRevealOnScroll>
+          <img
+            src="assets/images/lahenga.jpg"
+            alt="Maurrvi Singh"
+            loading="lazy">
+        </div>
+
+        <div class="press-content" appRevealOnScroll [revealDelay]="120">
+          <p class="press-label">SELECTED FEATURE</p>
+
+          <h2>
+            Finding confidence
+            <span>through every experience.</span>
+          </h2>
+
+          <p>
+            From competitions and advertisements to
+            cinema, every experience has been a part of
+            a larger journey of learning and growth.
+          </p>
+
+          <a routerLink="/about" class="story-link">
+            READ MORE
+            <i class="bi bi-arrow-up-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT'S NEXT -->
+  <section class="whats-next" appRevealOnScroll>
+    <p class="next-label">WHAT'S NEXT?</p>
+    <h2>
+      The journey
+      <span>continues...</span>
+    </h2>
+    <p class="next-description">
+      New stories. New characters.
+      New possibilities.
+    </p>
+  </section>
+</section>

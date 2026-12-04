@@ -1,0 +1,54 @@
+<footer class="portfolio-footer" id="contact">
+  <div class="container">
+    <div class="footer-content">
+      <p class="editorial-eyebrow footer-eyebrow">ACTRESS · ENTREPRENEUR · CREATIVE</p>
+
+      <h2 class="footer-name">Maurrvi Singh</h2>
+
+      <p class="join-text">JOIN THE JOURNEY</p>
+
+      <div class="footer-social">
+        <a
+          [href]="instagramUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Visit Maurrvi Singh on Instagram"
+          title="Instagram">
+          <i class="bi bi-instagram"></i>
+        </a>
+
+        <a
+          [href]="'https://mail.google.com/mail/?view=cm&fs=1&to=' + emailAddress"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Email Maurrvi Singh"
+          title="Send Email">
+          <i class="bi bi-envelope"></i>
+        </a>
+
+        <button
+          type="button"
+          class="copy-email-btn"
+          (click)="copyEmail()"
+          [attr.aria-label]="copiedEmail ? 'Email address copied' : 'Copy email address'">
+          <i class="bi" [class.bi-check2]="copiedEmail" [class.bi-copy]="!copiedEmail"></i>
+          <span>{{ copiedEmail ? 'Email Copied' : emailAddress }}</span>
+        </button>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a routerLink="/">Home</a>
+        <a routerLink="/about">About</a>
+        <a routerLink="/gallery">Gallery</a>
+        <a routerLink="/latest">Latest</a>
+        <a routerLink="/behind-the-lens">Behind the Lens</a>
+      </nav>
+
+      <div class="footer-divider"></div>
+
+      <p class="copyright">
+        © {{ currentYear }} Maurrvi Singh. All Rights Reserved.
+      </p>
+    </div>
+  </div>
+</footer>

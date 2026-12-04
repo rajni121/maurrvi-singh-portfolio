@@ -1,0 +1,161 @@
+<section class="behind-lens-page">
+  <!-- HERO -->
+  <section class="lens-hero">
+    <div class="lens-hero-top">
+      <a routerLink="/latest" class="back-link">
+        <i class="bi bi-arrow-left"></i>
+        BACK TO LATEST
+      </a>
+
+      <span class="hero-index">VISHAKHA SINGH · JOURNAL</span>
+    </div>
+
+    <div class="lens-hero-content" appRevealOnScroll>
+      <p class="lens-eyebrow">BEHIND THE SCENES · 2026</p>
+
+      <h1>
+        Behind<br>
+        <span>the Lens.</span>
+      </h1>
+      <p class="lens-intro">
+        Beyond the final frame, there is a story of its own.
+        Discover the creativity, the preparation and the
+        moments that bring every photograph to life.
+      </p>
+    </div>
+
+    <div class="lens-hero-bottom">
+      <span>THE CREATIVE PROCESS</span>
+    </div>
+  </section>
+
+  <!-- FEATURED VIDEO -->
+  <section class="lens-featured">
+    <div class="lens-section-heading" appRevealOnScroll>
+      <span>FEATURED FILM</span>
+      <span>BEHIND THE SCENES</span>
+    </div>
+
+    <div class="featured-video-layout">
+      <div class="featured-video" appRevealOnScroll>
+        <video
+          controls
+          playsinline
+          preload="metadata"
+          poster="/assets/images/Black_Recent_Saree.jpg">
+          <source src="/assets/Videos/VD_01.mp4" type="video/mp4">
+          Your browser does not support HTML video.
+        </video>
+
+        <div class="video-caption">
+          <span>ON SET</span>
+          <span>01</span>
+        </div>
+      </div>
+
+      <div class="featured-video-content" appRevealOnScroll [revealDelay]="120">
+        <p class="video-category">BEHIND THE SCENES</p>
+
+        <h2>
+          Moments<br>
+          <span>beyond the camera.</span>
+        </h2>
+
+        <p>
+          Every frame begins with an idea. From the photographer
+          finding the perfect angle to the model expressing a
+          mood, a photoshoot is a collaboration between vision,
+          movement and creativity.
+        </p>
+
+        <p>
+          Take a glimpse into the process behind the pictures
+          and discover the moments that happen before the final
+          image comes to life.
+        </p>
+
+        <div class="video-meta">
+          <span>PHOTOSHOOT DIARIES</span>
+          <span>2026</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MORE FILMS -->
+  <section class="lens-films">
+    <div class="films-heading" appRevealOnScroll>
+      <div>
+        <p class="lens-eyebrow">MORE FROM THE SET</p>
+        <h2>
+          The art of<br>
+          <span>the unseen.</span>
+        </h2>
+      </div>
+
+      <p class="films-description">
+        Small moments, creative energy and stories
+        from behind the camera.
+      </p>
+    </div>
+
+    <div class="films-grid">
+      <article class="film-card" appRevealOnScroll>
+        <div class="film-video">
+          <video controls playsinline preload="metadata">
+            <source src="/assets/Videos/VD_02.mp4" type="video/mp4">
+          </video>
+        </div>
+        <p class="film-category">ON SET · PHOTOSHOOT</p>
+        <h3>Finding the perfect frame</h3>
+        <p>
+          A closer look at the collaboration between
+          the camera and the subject.
+        </p>
+      </article>
+
+      <article class="film-card" appRevealOnScroll [revealDelay]="90">
+        <div class="film-video">
+          <video controls playsinline preload="metadata">
+            <source src="/assets/Videos/VD_03.mp4" type="video/mp4">
+          </video>
+        </div>
+        <p class="film-category">CREATIVE PROCESS</p>
+        <h3>Between takes</h3>
+        <p>
+          The candid moments, little adjustments and
+          creative conversations that shape a shoot.
+        </p>
+      </article>
+
+      <article class="film-card" appRevealOnScroll [revealDelay]="180">
+        <div class="film-video">
+          <video controls playsinline preload="metadata">
+            <source src="/assets/Videos/VD_04.mp4" type="video/mp4">
+          </video>
+        </div>
+        <p class="film-category">BEHIND THE LENS</p>
+        <h3>Creating the moment</h3>
+        <p>
+          A glimpse of the energy and artistry behind
+          a finished photograph.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- CLOSING -->
+  <section class="lens-closing" appRevealOnScroll>
+    <p class="lens-eyebrow">EVERY FRAME HAS A STORY</p>
+
+    <h2>
+      The magic is<br>
+      <span>in the making.</span>
+    </h2>
+
+    <a routerLink="/latest" class="back-to-journal">
+      BACK TO JOURNAL
+      <i class="bi bi-arrow-up-right"></i>
+    </a>
+  </section>
+</section>

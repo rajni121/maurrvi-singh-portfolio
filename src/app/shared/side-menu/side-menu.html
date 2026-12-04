@@ -1,0 +1,59 @@
+<button
+  class="menu-button"
+  type="button"
+  (click)="toggleMenu()"
+  [attr.aria-expanded]="isMenuOpen"
+  aria-label="Open navigation menu">
+  <span class="menu-label">MENU</span>
+  <span class="menu-icon">
+    <span></span>
+    <span></span>
+  </span>
+</button>
+
+<div
+  class="menu-backdrop"
+  [class.open]="isMenuOpen"
+  (click)="closeMenu()">
+</div>
+
+<nav
+  class="side-menu"
+  [class.open]="isMenuOpen"
+  [attr.aria-hidden]="!isMenuOpen"
+  aria-label="Main navigation">
+
+  <button
+    class="close-button"
+    type="button"
+    (click)="closeMenu()"
+    aria-label="Close navigation menu">
+    <span></span>
+    <span></span>
+  </button>
+
+  <div class="menu-header">
+    <span class="menu-brand">Maurrvi Singh</span>
+    <span class="menu-caption">PORTFOLIO</span>
+  </div>
+
+  <div class="menu-links">
+    @for (item of navItems; track item.route; let idx = $index) {
+      <a
+        [routerLink]="item.route"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: !!item.exact }"
+        [style.--item-index]="idx"
+        (click)="closeMenu()">
+        <span class="menu-number">{{ item.number }}</span>
+        <span class="menu-text">{{ item.label }}</span>
+        <i class="bi bi-arrow-up-right menu-arrow" aria-hidden="true"></i>
+      </a>
+    }
+  </div>
+
+  <div class="menu-footer">
+    <span>ACTRESS · MODEL · CREATIVE</span>
+    <span>© {{ currentYear }}</span>
+  </div>
+</nav>

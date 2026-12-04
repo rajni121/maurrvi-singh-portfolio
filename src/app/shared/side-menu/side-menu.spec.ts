@@ -1,0 +1,32 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+
+import { SideMenu } from './side-menu';
+
+describe('SideMenu', () => {
+  let component: SideMenu;
+  let fixture: ComponentFixture<SideMenu>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [SideMenu],
+      providers: [provideRouter([])],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(SideMenu);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+
+  it('should toggle and close on escape', () => {
+    expect(component.isMenuOpen).toBe(false);
+    component.toggleMenu();
+    expect(component.isMenuOpen).toBe(true);
+    component.onEscapeKey();
+    expect(component.isMenuOpen).toBe(false);
+  });
+});

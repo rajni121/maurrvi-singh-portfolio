@@ -1,0 +1,244 @@
+<section class="hero">
+  <div class="hero-ambient" aria-hidden="true"></div>
+  <div class="hero-overlay" aria-hidden="true"></div>
+
+  <div class="hero-inner container-fluid">
+    <div class="hero-content">
+      <p class="hero-eyebrow">ACTRESS · ENTREPRENEUR · CREATIVE</p>
+
+      <h1 class="hero-name">
+        <span>Maurrvi</span>
+        <span class="name-accent">Singh</span>
+      </h1>
+
+      <div class="hero-line"></div>
+
+      <p class="hero-slogan">
+        Stories that inspire.<br>
+        Moments that stay.
+      </p>
+
+      <p class="hero-description">
+        Welcome to my world of cinema, creativity and purpose.
+      </p>
+
+      <div class="hero-actions">
+        <a routerLink="/gallery" class="editorial-btn editorial-btn--primary">
+          <span>Explore Gallery</span>
+          <i class="bi bi-arrow-up-right"></i>
+        </a>
+
+        <a routerLink="/about" class="editorial-btn editorial-btn--outline">
+          <span>Her Story</span>
+        </a>
+
+        <a href="#home-contact" class="hero-text-link">
+          <span>Contact</span>
+          <i class="bi bi-arrow-down-right"></i>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-portrait">
+      <div class="portrait-frame">
+        <img
+          src="assets/images/Black_Recent_Saree.jpg"
+          alt="Maurrvi Singh in a black saree"
+          class="hero-portrait-image">
+      </div>
+      <span class="portrait-tag">PORTFOLIO · 2026</span>
+    </div>
+  </div>
+
+  <a href="#home-story" class="scroll-indicator">
+    <span>SCROLL TO EXPLORE</span>
+    <span class="scroll-line"></span>
+  </a>
+</section>
+
+<!-- ABOUT PREVIEW -->
+<section class="home-story" id="home-story">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5" appRevealOnScroll>
+        <div class="story-preview-image">
+          <img
+            src="assets/images/about_image.jpg"
+            alt="Maurrvi Singh"
+            loading="lazy">
+        </div>
+      </div>
+
+      <div class="col-lg-7" appRevealOnScroll [revealDelay]="120">
+        <p class="editorial-eyebrow">HER STORY · VARANASI TO CINEMA</p>
+        <h2 class="section-heading-lg">
+          A journey shaped<br>
+          by <span>dreams.</span>
+        </h2>
+        <p class="lead-copy">
+          Every journey begins somewhere. For Maurrvi Singh, it began in the quiet surroundings
+          of a village near Varanasi, Uttar Pradesh — far away from the glamour, bright lights
+          and cameras that would later become part of her world.
+        </p>
+        <p class="muted-copy">
+          From award-winning drama and stage competitions to advertisements and selected film
+          projects, her path is guided by quiet preparation, consistency, and honest storytelling.
+        </p>
+        <div class="mt-4">
+          <a routerLink="/about" class="editorial-btn editorial-btn--dark-outline">
+            <span>Read Full Story</span>
+            <i class="bi bi-arrow-up-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CREATIVE DISCIPLINES -->
+<section class="home-craft">
+  <div class="container">
+    <div class="section-header" appRevealOnScroll>
+      <div>
+        <p class="editorial-eyebrow">CRAFT &amp; PRESENCE</p>
+        <h2 class="section-heading-lg section-heading-lg--light">
+          Creative <span>Disciplines.</span>
+        </h2>
+      </div>
+      <a routerLink="/behind-the-lens" class="editorial-btn editorial-btn--outline">
+        <span>Behind the Lens</span>
+        <i class="bi bi-play-circle"></i>
+      </a>
+    </div>
+
+    <div class="row g-4">
+      @for (pillar of craftPillars; track pillar.number; let idx = $index) {
+        <div class="col-lg-4 col-md-6" appRevealOnScroll [revealDelay]="idx * 90">
+          <article class="craft-card">
+            <div class="craft-card-top">
+              <span class="craft-number">{{ pillar.number }}</span>
+              <i class="bi {{ pillar.icon }} craft-icon" aria-hidden="true"></i>
+            </div>
+            <p class="craft-subtitle">{{ pillar.subtitle }}</p>
+            <h3>{{ pillar.title }}</h3>
+            <p>{{ pillar.description }}</p>
+          </article>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- SELECTED GALLERY -->
+<section class="home-gallery">
+  <div class="container">
+    <div class="section-header" appRevealOnScroll>
+      <div>
+        <p class="editorial-eyebrow">SELECTED FRAMES</p>
+        <h2 class="section-heading-lg">
+          Moments &amp; <span>Memories.</span>
+        </h2>
+      </div>
+      <a routerLink="/gallery" class="editorial-btn editorial-btn--dark-outline">
+        <span>View All 18 Frames</span>
+        <i class="bi bi-arrow-up-right"></i>
+      </a>
+    </div>
+
+    <div class="row g-4">
+      @for (frame of featuredFrames; track frame.src; let idx = $index) {
+        <div class="col-lg-3 col-sm-6" appRevealOnScroll [revealDelay]="idx * 80">
+          <a routerLink="/gallery" class="frame-card">
+            <img [src]="frame.src" [alt]="frame.alt" loading="lazy">
+            <div class="frame-card-overlay">
+              <span>{{ frame.tag }}</span>
+              <strong>{{ frame.title }}</strong>
+            </div>
+          </a>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY TIMELINE -->
+<section class="home-timeline">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4" appRevealOnScroll>
+        <p class="editorial-eyebrow">THE JOURNEY</p>
+        <h2 class="section-heading-lg section-heading-lg--light">
+          From roots to<br>
+          <span>expression.</span>
+        </h2>
+        <p class="muted-copy muted-copy--light">
+          Beginnings do not define destinations. Each chapter reflects patience,
+          courage, and the craft of showing up consistently.
+        </p>
+        <a routerLink="/latest" class="editorial-btn editorial-btn--outline mt-3">
+          <span>Explore Latest Journal</span>
+          <i class="bi bi-arrow-up-right"></i>
+        </a>
+      </div>
+
+      <div class="col-lg-8">
+        <div class="timeline-list">
+          @for (item of milestones; track item.step; let idx = $index) {
+            <article class="timeline-item" appRevealOnScroll [revealDelay]="idx * 80">
+              <div class="timeline-marker">{{ item.step }}</div>
+              <div class="timeline-body">
+                <p class="timeline-phase">{{ item.phase }}</p>
+                <h3>{{ item.title }}</h3>
+                <p>{{ item.summary }}</p>
+              </div>
+            </article>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="home-contact" id="home-contact">
+  <div class="container">
+    <div class="contact-card" appRevealOnScroll>
+      <p class="editorial-eyebrow">BOOKINGS &amp; COLLABORATIONS</p>
+      <h2 class="section-heading-lg section-heading-lg--light">
+        Let’s create something<br>
+        <span>memorable.</span>
+      </h2>
+      <p class="muted-copy muted-copy--light mx-auto">
+        Open for cinema projects, brand collaborations, editorial shoots, and creative partnerships.
+      </p>
+
+      <div class="contact-actions">
+        <a
+          [href]="'https://mail.google.com/mail/?view=cm&fs=1&to=' + emailAddress"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="editorial-btn editorial-btn--primary">
+          <i class="bi bi-envelope"></i>
+          <span>Write via Gmail</span>
+        </a>
+
+        <button
+          type="button"
+          class="editorial-btn editorial-btn--outline"
+          (click)="copyEmail()">
+          <i class="bi" [class.bi-check2]="copiedEmail" [class.bi-copy]="!copiedEmail"></i>
+          <span>{{ copiedEmail ? 'Copied: ' + emailAddress : emailAddress }}</span>
+        </button>
+
+        <a
+          [href]="instagramUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="editorial-btn editorial-btn--outline">
+          <i class="bi bi-instagram"></i>
+          <span>Instagram</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
